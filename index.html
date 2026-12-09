@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlacenaSmart | Control de Despensa y Caducidad</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1> AlacenaSmart</h1>
+            <p>Control inteligente de inventario del hogar y alertas de caducidad</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Tarjetas de resumen -->
+        <section class="resumen-grid">
+            <div class="tarjeta-kpi">
+                <span class="kpi-titulo">Total de Productos</span>
+                <span class="kpi-valor" id="kpi-total">0</span>
+            </div>
+            <div class="tarjeta-kpi kpi-alerta">
+                <span class="kpi-titulo">Por Caducar (≤ 3 días)</span>
+                <span class="kpi-valor" id="kpi-por-caducar">0</span>
+            </div>
+            <div class="tarjeta-kpi kpi-peligro">
+                <span class="kpi-titulo">Caducados</span>
+                <span class="kpi-valor" id="kpi-caducados">0</span>
+            </div>
+        </section>
+
+        <!-- Formulario para agregar producto -->
+        <section class="panel">
+            <h2>➕ Agregar producto a la despensa</h2>
+            <form id="form-producto" class="formulario-grid">
+                <div class="campo">
+                    <label for="producto">Producto</label>
+                    <input type="text" id="producto" placeholder="Ej. Leche Deslactosada" required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria" required>
+                        <option value="Lácteos">Lácteos</option>
+                        <option value="Carnes y Embutidos">Carnes y Embutidos</option>
+                        <option value="Frutas y Verduras">Frutas y Verduras</option>
+                        <option value="Granos y Cereales">Granos y Cereales</option>
+                        <option value="Enlatados">Enlatados</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidad">Cantidad</label>
+                    <input type="number" id="cantidad" min="1" value="1" required>
+                </div>
+
+                <div class="campo">
+                    <label for="unidad">Unidad</label>
+                    <select id="unidad" required>
+                        <option value="Piezas">Piezas</option>
+                        <option value="Litros">Litros</option>
+                        <option value="Kg">Kg</option>
+                        <option value="Gramos">Gramos</option>
+                        <option value="Paquetes">Paquetes</option>
+                        <option value="Latas">Latas</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_caducidad">Fecha de caducidad</label>
+                    <input type="date" id="fecha_caducidad" required>
+                </div>
+
+                <div class="campo campo-boton">
+                    <button type="submit" class="btn-primario">Guardar producto</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filtros y tabla de inventario -->
+        <section class="panel">
+            <div class="barra-herramientas">
+                <h2>📦 Inventario Actual</h2>
+                <div class="filtros">
+                    <input type="text" id="buscador" placeholder="🔍 Buscar producto...">
+                    <select id="filtro-estado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="vigente">Vigentes</option>
+                        <option value="por-caducar">Por caducar</option>
+                        <option value="caducado">Caducados</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Existencia</th>
+                            <th>Caducidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-despensa">
+                        <tr>
+                            <td colspan="6" class="texto-centro">Cargando inventario desde la nube...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>AlacenaSmart &copy; 2026 — Proyecto Escolar de Desarrollo Web</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
